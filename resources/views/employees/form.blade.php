@@ -1,0 +1,128 @@
+@php($editing = $employee->exists)
+
+<x-layouts.app :title="$editing ? 'Ubah Karyawan' : 'Tambah Karyawan'">
+    <x-ui.page-header
+        eyebrow="HRIS"
+        :title="$editing ? 'Ubah data karyawan' : 'Tambah karyawan'"
+        subtitle="Data ini dipakai bersama oleh absensi, cuti, shift, dan payroll."
+    >
+        <x-slot:actions>
+            <a href="{{ route('employees.index') }}" class="btn btn-secondary">
+                <x-icon name="arrow-left" :size="16" />
+                Kembali
+            </a>
+        </x-slot:actions>
+    </x-ui.page-header>
+
+    @if ($branches->isEmpty() || $departments->isEmpty())
+        <div class="alert alert-info mb-5" role="status">
+            <x-icon name="info" :size="18" />
+            <span>Lengkapi kantor cabang dan bagian terlebih dahulu agar karyawan bisa ditempatkan. <a href="{{ route('branches.index') }}" class="underline font-semibold">Kelola cabang</a> atau <a href="{{ route('departments.index') }}" class="underline font-semibold">kelola bagian</a>.</span>
+        </div>
+    @endif
+
+    <form method="POST" action="{{ $editing ? route('employees.update', $employee) : route('employees.store') }}" class="space-y-5">
+        @csrf
+        @if ($editing)
+            @method('PUT')
+        @endif
+
+        <x-ui.card title="Identitas">
+            <div class="grid gap-4 md:grid-cols-2">
+                <x-ui.field label="Nama lengkap" name="name">
+                    <input id="name" name="name" required value="{{ old('name', $employee->name) }}" class="input">
+                </x-ui.field>
+                <x-ui.field label="Nomor karyawan" name="employee_no" hint="Kosongkan untuk dibuat otomatis.">
+                    <input id="employee_no" name="employee_no" value="{{ old('employee_no', $employee->employee_no) }}" class="input num" placeholder="EMP-001">
+                </x-ui.field>
+                <x-ui.field label="Email" name="email" hint="Jika diisi, akun login karyawan dibuat otomatis.">
+                    <input id="email" name="email" type="email" value="{{ old('email', $employee->email) }}" class="input" placeholder="nama@perusahaan.id">
+                </x-ui.field>
+                <x-ui.field label="Telepon" name="phone">
+                    <input id="phone" name="phone" value="{{ old('phone', $employee->phone) }}" class="input">
+                </x-ui.field>
+            </div>
+        </x-ui.card>
+
+        <x-ui.card title="Akun login">
+            <p class="text-muted text-[13px]">Isi kata sandi jika karyawan memiliki email. Kosongkan saat menambah untuk membuat kata sandi otomatis, atau saat mengedit jika tidak ingin mengganti.</p>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <x-ui.field label="Kata sandi" name="password">
+                    <input id="password" name="password" type="password" autocomplete="new-password" class="input" placeholder="Minimal 8 karakter">
+                </x-ui.field>
+                <x-ui.field label="Ulangi kata sandi" name="password_confirmation">
+                    <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" class="input">
+                </x-ui.field>
+            </div>
+        </x-ui.card>
+
+        <x-ui.card title="Penempatan">
+            <div class="grid gap-4 md:grid-cols-2">
+                <x-ui.field label="Jabatan" name="position">
+                    <input id="position" name="position" value="{{ old('position', $employee->position) }}" class="input" placeholder="Staff Produksi">
+                </x-ui.field>
+                <x-ui.field label="Status kepegawaian" name="status">
+                    <select id="status" name="status" class="select">
+                        <option value="aktif" @selected(old('status', $employee->status ?? 'aktif') === 'aktif')>Aktif</option>
+                        <option value="nonaktif" @selected(old('status', $employee->status) === 'nonaktif')>Nonaktif</option>
+                    </select>
+                </x-ui.field>
+                <x-ui.field label="Cabang" name="branch_id">
+                    <select id="branch_id" name="branch_id" required class="select">
+                        @foreach ($branches as $branch)
+                            <option value="{{ $branch->id }}" @selected(old('branch_id', $employee->branch_id) == $branch->id)>{{ $branch->name }}</option>
+                        @endforeach
+                    </select>
+                </x-ui.field>
+                <x-ui.field label="Bagian" name="department_id">
+                    <select id="department_id" name="department_id" required class="select">
+                        @foreach ($departments as $department)
+                            <option value="{{ $department->id }}" @selected(old('department_id', $employee->department_id) == $department->id)>{{ $department->name }}</option>
+                        @endforeach
+                    </select>
+                </x-ui.field>
+                <x-ui.field label="Shift" name="shift_id" hint="Shift menentukan jam masuk, toleransi telat, dan lembur.">
+                    <select id="shift_id" name="shift_id" class="select">
+                        <option value="">Belum diatur</option>
+                        @foreach ($shifts as $shift)
+                            <option value="{{ $shift->id }}" @selected(old('shift_id', $employee->shift_id) == $shift->id)>{{ $shift->name }}</option>
+                        @endforeach
+                    </select>
+                </x-ui.field>
+                <x-ui.field label="Atasan langsung" name="supervisor_id" hint="Dipakai untuk hak akses peran Supervisi.">
+                    <select id="supervisor_id" name="supervisor_id" class="select">
+                        <option value="">Tidak ada</option>
+                        @foreach ($supervisors as $supervisor)
+                            <option value="{{ $supervisor->id }}" @selected(old('supervisor_id', $employee->supervisor_id) == $supervisor->id)>{{ $supervisor->name }}</option>
+                        @endforeach
+                    </select>
+                </x-ui.field>
+                <x-ui.field label="Tanggal masuk" name="join_date">
+                    <input id="join_date" name="join_date" type="date" value="{{ old('join_date', $employee->join_date?->format('Y-m-d')) }}" class="input">
+                </x-ui.field>
+                <x-ui.field label="PIN absensi" name="pin">
+                    <input id="pin" name="pin" value="{{ old('pin', $employee->pin) }}" class="input num" placeholder="Opsional">
+                </x-ui.field>
+            </div>
+        </x-ui.card>
+
+        <x-ui.card title="Kompensasi">
+            <div class="grid gap-4 md:grid-cols-2">
+                <x-ui.rupiah label="Gaji pokok per bulan (Rp)" name="basic_salary" :value="$employee->basic_salary" :required="true" />
+                <x-ui.rupiah label="Tunjangan transport per bulan (Rp)" name="allowance_transport" :value="$employee->allowance_transport" />
+                <x-ui.rupiah label="Tunjangan makan per bulan (Rp)" name="allowance_meal" :value="$employee->allowance_meal" />
+                <x-ui.field label="Sisa cuti tahunan (hari)" name="annual_leave_balance">
+                    <input id="annual_leave_balance" name="annual_leave_balance" type="number" min="0" value="{{ old('annual_leave_balance', $employee->annual_leave_balance ?? 12) }}" class="input num">
+                </x-ui.field>
+            </div>
+        </x-ui.card>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <button type="submit" class="btn btn-primary">
+                <x-icon name="check" :size="16" />
+                {{ $editing ? 'Simpan perubahan' : 'Simpan karyawan' }}
+            </button>
+            <a href="{{ route('employees.index') }}" class="btn btn-ghost">Batal</a>
+        </div>
+    </form>
+</x-layouts.app>

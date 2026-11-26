@@ -24,33 +24,18 @@
     <aside class="relative hidden overflow-hidden lg:flex" style="background: linear-gradient(155deg, var(--sidebar-from), var(--sidebar-to)); color: var(--sidebar-text);">
         <div class="relative z-10 flex w-full flex-col justify-between p-12">
             <div class="flex items-center gap-3">
-                <span class="brand-mark" aria-hidden="true" style="background: rgba(255,255,255,0.14);">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="8.2"/>
-                        <path d="m8.4 12.1 2.4 2.4 4.8-5.2"/>
-                    </svg>
-                </span>
-                <div>
-                    <p class="brand-name">Absenku</p>
-                    <p class="brand-sub">HR dan kehadiran</p>
-                </div>
+                <img src="{{ asset('images/brand-mark.png') }}" alt="" width="24" height="24" class="block h-auto w-6">
+                <span class="text-lg font-bold lowercase" style="color: #fff;">absenku</span>
             </div>
 
             <div class="max-w-md">
-                <h1 class="text-3xl font-bold leading-tight" style="color: #fff;">Kehadiran, cuti, lembur, dan payroll dalam satu tempat.</h1>
+                <p class="text-xs font-semibold uppercase tracking-wide" style="color: var(--sidebar-muted);">Sistem internal</p>
+                <h1 class="mt-3 text-3xl font-bold leading-tight" style="color: #fff;">Kehadiran dan gaji perusahaan Anda.</h1>
                 <p class="mt-4 text-sm leading-relaxed" style="color: var(--sidebar-muted);">
-                    HR dan karyawan memakai data yang sama. Absensi dari ponsel langsung masuk rekap, dan rekap itu dipakai untuk menghitung gaji tanpa input ulang.
+                    Masuk dengan email yang didaftarkan oleh perusahaan. Setiap akun terikat pada satu workspace, jadi data yang Anda lihat hanya milik perusahaan tersebut.
                 </p>
-
-                <ul class="mt-8 space-y-3 text-sm" style="color: var(--sidebar-text);">
-                    <li class="flex items-center gap-3"><span style="color: var(--accent);"><x-icon name="clock" :size="18" /></span> Absensi dengan lokasi dan foto</li>
-                    <li class="flex items-center gap-3"><span style="color: var(--accent);"><x-icon name="wallet" :size="18" /></span> Payroll dari data kehadiran</li>
-                    <li class="flex items-center gap-3"><span style="color: var(--accent);"><x-icon name="users" :size="18" /></span> Data karyawan, cuti, dan shift</li>
-                    <li class="flex items-center gap-3"><span style="color: var(--accent);"><x-icon name="chart" :size="18" /></span> Laporan per cabang dan departemen</li>
-                </ul>
             </div>
 
-            <p class="text-xs" style="color: var(--sidebar-muted);">Satu akun untuk HR, atasan, dan karyawan.</p>
         </div>
     </aside>
 
@@ -58,16 +43,9 @@
         <div class="w-full max-w-md">
             <div class="mb-8 flex items-center justify-between lg:hidden">
                 <div class="flex items-center gap-3">
-                    <span class="brand-mark" aria-hidden="true" style="background: var(--primary); color: var(--on-primary);">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="8.2"/>
-                            <path d="m8.4 12.1 2.4 2.4 4.8-5.2"/>
-                        </svg>
-                    </span>
-                    <div>
-                        <p class="brand-name" style="color: var(--text);">Absenku</p>
-                        <p class="brand-sub" style="color: var(--text-muted);">HR dan kehadiran</p>
-                    </div>
+                    <img src="{{ asset('images/favicon.png') }}" alt="" width="22" height="22" class="block h-auto w-[22px] dark:hidden">
+                    <img src="{{ asset('images/brand-mark.png') }}" alt="" width="22" height="22" class="hidden h-auto w-[22px] dark:block">
+                    <span class="brand-name lowercase" style="color: var(--text);">absenku</span>
                 </div>
             </div>
 

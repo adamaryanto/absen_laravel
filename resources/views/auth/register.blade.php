@@ -24,16 +24,8 @@
     <aside class="relative hidden overflow-hidden lg:flex" style="background: linear-gradient(155deg, var(--sidebar-from), var(--sidebar-to)); color: var(--sidebar-text);">
         <div class="relative z-10 flex w-full flex-col justify-between p-12">
             <div class="flex items-center gap-3">
-                <span class="brand-mark" aria-hidden="true" style="background: rgba(255,255,255,0.14);">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="8.2"/>
-                        <path d="m8.4 12.1 2.4 2.4 4.8-5.2"/>
-                    </svg>
-                </span>
-                <div>
-                    <p class="brand-name">Absenku</p>
-                    <p class="brand-sub">HR dan kehadiran</p>
-                </div>
+                <img src="{{ asset('images/brand-mark.png') }}" alt="" width="24" height="24" class="block h-auto w-6">
+                <span class="text-lg font-bold lowercase" style="color: #fff;">absenku</span>
             </div>
 
             <div class="max-w-md">

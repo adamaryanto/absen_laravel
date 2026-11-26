@@ -10,10 +10,11 @@ class ExampleTest extends TestCase
     /**
      * A basic test example.
      */
-    public function test_the_application_redirects_root_to_login(): void
+    public function test_root_renders_company_profile(): void
     {
-        $response = $this->get('/');
-
-        $response->assertRedirect('/login');
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Absen dari HP.')
+            ->assertSee('Absensi, SDM, dan payroll dalam satu workspace.');
     }
 }

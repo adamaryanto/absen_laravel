@@ -5,6 +5,12 @@
         subtitle="Satu data karyawan dipakai untuk absensi, cuti, shift, dan payroll. Cari, filter, atau tambahkan karyawan baru."
     >
         <x-slot:actions>
+            @if (auth()->user()->hasPermission('tenant_roles'))
+                <a href="{{ route('tenant-roles.index') }}" class="btn btn-secondary">
+                    <x-icon name="users" :size="16" />
+                    Kelola peran
+                </a>
+            @endif
             <a href="{{ route('departments.index') }}" class="btn btn-secondary">
                 <x-icon name="list" :size="16" />
                 Kelola bagian

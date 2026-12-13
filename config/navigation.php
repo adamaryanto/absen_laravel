@@ -36,6 +36,7 @@ return [
                 ['label' => 'Data karyawan', 'route' => 'employees.index', 'icon' => 'users', 'match' => 'employees.*', 'roles' => ['admin_hr', 'owner'], 'permission' => 'employees.view'],
                 ['label' => 'Bagian dan departemen', 'route' => 'departments.index', 'icon' => 'list', 'match' => 'departments.*', 'roles' => ['admin_hr', 'owner'], 'permission' => 'departments'],
                 // ['label' => 'Pengguna perusahaan', 'route' => 'tenant-users.index', 'icon' => 'users', 'match' => 'tenant-users.*', 'roles' => ['admin_hr', 'owner'], 'permission' => 'tenant_users'],
+                ['label' => 'Peran dan hak akses', 'route' => 'tenant-roles.index', 'icon' => 'shield', 'match' => 'tenant-roles.*', 'roles' => ['admin_hr', 'owner'], 'permission' => 'tenant_roles'],
                 ['label' => 'Profil perusahaan', 'route' => 'tenant.profile', 'icon' => 'briefcase', 'match' => 'tenant.profile', 'roles' => ['admin_hr', 'owner'], 'permission' => 'tenant_users'],
                 ['label' => 'Validasi kehadiran', 'route' => 'attendance.index', 'icon' => 'check', 'match' => 'attendance.index|attendance.show', 'roles' => ['admin_hr', 'owner'], 'permission' => 'attendance_validate'],
                 ['label' => 'Manajemen jabatan', 'route' => 'positions.index', 'icon' => 'briefcase', 'match' => 'positions.*', 'roles' => ['admin_hr', 'owner'], 'permission' => 'positions'],

@@ -43,10 +43,12 @@
             </div>
 
             <div class="hero-visual reveal">
-                <div class="hero-frame">
+                <div class="hero-frame hero-frame--desktop">
                     @include('site.partials.app-window')
                 </div>
-
+                <div class="hero-frame hero-frame--mobile">
+                    @include('site.partials.hero-devices')
+                </div>
             </div>
         </div>
 

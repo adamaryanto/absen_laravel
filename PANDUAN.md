@@ -31,7 +31,7 @@ Semua tabel domain punya `tenant_id` dan memakai global scope `App\Models\Concer
 | Supervisi | Tenant | Sama seperti Kepala Departemen. |
 | Staff | Tenant | Self service dan pengajuan pribadi. Tidak ada approval. |
 
-Role dibuat otomatis saat registrasi tenant oleh `App\Support\RoleSeeder::forTenant()`. Admin tenant bisa mengubah permission role di menu **Pengguna perusahaan**, termasuk membuat role kustom. Perubahan permission berlaku langsung karena dibaca dari `tenant_roles.permissions`.
+Role dibuat otomatis saat registrasi tenant oleh `App\Support\RoleSeeder::forTenant()`. Peran bisa dibuat, diubah, dan dihapus lewat menu **Peran dan hak akses** di `/peran`, asalkan akun punya permission `tenant_roles`. Peran yang masih dipakai akun tidak bisa dihapus. Perubahan permission berlaku langsung karena dibaca dari `tenant_roles.permissions`.
 
 ## 3. Akun yang ada di database lokal
 
@@ -63,6 +63,7 @@ Singkatan: **Dev** Developer, **SA** Super Admin, **AHR** Admin HR, **AF** Admin
 | Data karyawan | `/karyawan` | `employees.view`, `employees.manage` | Lihat: AHR, AF, KC, KD, SV, SA. Ubah: AHR, SA, Dev | AHR, SA, Dev | AHR, SA, Dev |
 | Bagian dan departemen | `/bagian` | `departments` | AHR, SA, Dev | AHR, SA, Dev | AHR, SA, Dev |
 | Pengguna dan peran | `/pengguna` | `tenant_users` | AHR, SA, Dev | AHR, SA, Dev | AHR, SA, Dev |
+| Peran dan hak akses | `/peran` | `tenant_roles` | AHR, SA, Dev | AHR, SA, Dev | AHR, SA, Dev |
 | Profil perusahaan | `/perusahaan` | `tenant_users` | AHR, SA, Dev | AHR, SA, Dev | AHR, SA, Dev |
 | Shift dan jam kerja | `/shift` | `shifts` | AHR, SA, Dev | AHR, SA, Dev | AHR, SA, Dev |
 | Kalender libur | `/libur` | `holidays` | AHR, SA, Dev | AHR, SA, Dev | AHR, SA, Dev |
@@ -189,7 +190,7 @@ Nilai status yang dipakai persis:
 
 ## 8. Cara mengubah akses
 
-1. Lewat UI: menu **Pengguna perusahaan**, edit user, lalu pilih peran, permission, dan scope. Role kustom bisa dibuat di halaman yang sama. Admin tidak bisa mengubah akses dirinya sendiri sampai kehilangan hak, dan tidak bisa menghapus akunnya sendiri.
+1. Lewat UI: menu **Peran dan hak akses** di `/peran` untuk membuat, mengubah, dan menghapus peran beserta daftar permission-nya. Menu **Pengguna perusahaan** tetap tersedia lewat URL `/pengguna` walau tidak ditampilkan di sidebar. Di sana peran dan scope akun bisa diubah. Admin tidak bisa mengubah akses dirinya sendiri sampai kehilangan hak, dan tidak bisa menghapus akunnya sendiri.
 2. Lewat config: tambahkan permission baru di `config/permissions.php` pada `items`, `defaults`, dan `routes`. Role yang sudah ada tidak otomatis berubah, jadi perlu migrasi sync seperti `2026_12_12_010800_sync_module_permissions.php`.
 3. Lewat tinker, untuk mengaitkan akun yang sudah ada ke data karyawan:
 

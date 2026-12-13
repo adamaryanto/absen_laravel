@@ -25,6 +25,7 @@ use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\TenantController;
+use App\Http\Controllers\TenantRoleController;
 use App\Http\Controllers\TenantUserController;
 use Illuminate\Support\Facades\Route;
 
@@ -78,6 +79,7 @@ Route::middleware('auth')->group(function () {
         Route::resource('karyawan', EmployeeController::class)->names('employees')->parameters(['karyawan' => 'employee']);
         Route::resource('bagian', DepartmentController::class)->except(['show'])->names('departments')->parameters(['bagian' => 'department']);
         Route::resource('pengguna', TenantUserController::class)->except(['show'])->names('tenant-users')->parameters(['pengguna' => 'user']);
+        Route::resource('peran', TenantRoleController::class)->except(['show'])->names('tenant-roles')->parameters(['peran' => 'role']);
         Route::get('/tenant/{tenant}/kelola', [TenantController::class, 'manage'])->name('tenant.manage');
         Route::resource('tenant', TenantController::class)->except(['show'])->names('tenants')->parameters(['tenant' => 'tenant']);
         Route::resource('shift', ShiftController::class)->except(['show'])->names('shifts');

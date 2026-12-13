@@ -45,6 +45,15 @@
         </x-ui.card>
 
         <x-ui.card title="Akun login">
+            <x-slot:actions>
+                @if (auth()->user()->hasPermission('tenant_roles'))
+                    <a href="{{ route('tenant-roles.index') }}" class="btn btn-secondary">
+                        <x-icon name="users" :size="16" />
+                        Kelola peran
+                    </a>
+                @endif
+            </x-slot:actions>
+
             @php($scope = old('scope_type', $employee->user?->scope_type ?? 'all'))
             <p class="text-muted text-[13px]">Isi email untuk membuat atau mengubah akun login. Kata sandi boleh dikosongkan saat menambah, atau saat mengedit jika tidak ingin mengganti.</p>
             <div class="mt-4 grid gap-4 sm:grid-cols-2">

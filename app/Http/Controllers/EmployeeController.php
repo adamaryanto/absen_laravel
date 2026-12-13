@@ -65,18 +65,29 @@ class EmployeeController extends Controller
 
         $user = null;
         $initialPassword = $chosenPassword ?: Str::password(12);
-        if (! empty($data['email'])) {
+        $existingUser = ! empty($data['email']) ? User::where('email', $data['email'])->first() : null;
+
+        if ($existingUser) {
+            abort_unless(! $existingUser->employee, 422, 'Akun ini sudah terhubung ke data karyawan lain.');
+            $user = $existingUser;
+        } elseif (! empty($data['email'])) {
             $user = $this->createUser($data, $roleId, $scopeType, $scopeId, $initialPassword);
         }
         $data['user_id'] = $user?->id;
         $data['employee_no'] = ($data['employee_no'] ?? null) ?: 'EMP-'.str_pad((string) (Employee::max('id') + 1), 3, '0', STR_PAD_LEFT);
         Employee::create($data);
 
-        return redirect()->route('employees.index')->with('success', empty($data['email'])
-            ? 'Karyawan ditambahkan.'
-            : ($chosenPassword
-                ? 'Karyawan ditambahkan. Akun login siap dipakai dengan kata sandi yang Anda tentukan.'
-                : 'Karyawan ditambahkan. Kata sandi awal akun login: '.$initialPassword.'. Simpan sekarang karena tidak ditampilkan lagi.'));
+        if ($existingUser) {
+            $message = 'Karyawan ditambahkan. Akun yang sudah ada dihubungkan tanpa mengubah perannya.';
+        } elseif (! $user) {
+            $message = 'Karyawan ditambahkan.';
+        } elseif ($chosenPassword) {
+            $message = 'Karyawan ditambahkan. Akun login siap dipakai dengan kata sandi yang Anda tentukan.';
+        } else {
+            $message = 'Karyawan ditambahkan. Kata sandi awal akun login: '.$initialPassword.'. Simpan sekarang karena tidak ditampilkan lagi.';
+        }
+
+        return redirect()->route('employees.index')->with('success', $message);
     }
 
     public function show(Employee $employee)
@@ -240,6 +251,15 @@ class EmployeeController extends Controller
         if ($employee?->user_id) {
             $emailRule->ignore($employee->user_id);
             $phoneRule->ignore($employee->user_id);
+        }
+
+        $existingUser = ! $employee && $request->filled('email')
+            ? User::where('email', $request->input('email'))->first()
+            : null;
+
+        if ($existingUser) {
+            $emailRule->ignore($existingUser->id);
+            $phoneRule->ignore($existingUser->id);
         }
 
         $data = $request->validate([

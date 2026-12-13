@@ -86,6 +86,57 @@ class EmployeeFormTest extends FeatureTestCase
         $this->assertTrue(Hash::check('gantipassword123', $user->fresh()->password));
     }
 
+    public function test_existing_account_can_be_linked_without_changing_its_role(): void
+    {
+        $admin = $this->makeAdmin();
+        $branch = $this->makeBranch();
+        $department = Department::create(['branch_id' => $branch->id, 'name' => 'Umum']);
+
+        $this->actingAs($admin)->post('/karyawan', [
+            'name' => 'Admin Terhubung',
+            'email' => $admin->email,
+            'branch_id' => $branch->id,
+            'department_id' => $department->id,
+            'status' => 'aktif',
+            'basic_salary' => '0',
+        ])->assertRedirect(route('employees.index'));
+
+        $employee = Employee::where('email', $admin->email)->firstOrFail();
+
+        $this->assertSame($admin->id, $employee->user_id);
+        $this->assertSame('admin_hr', $admin->fresh()->role);
+        $this->assertSame((int) $admin->is_admin, (int) $admin->fresh()->is_admin);
+    }
+
+    public function test_role_management_link_only_appears_with_permission(): void
+    {
+        $admin = $this->makeAdmin();
+        $this->actingAs($admin)->get(route('employees.index'))
+            ->assertOk()
+            ->assertSee('Kelola peran');
+
+        $tenant = Tenant::create(['name' => 'PT Tanpa Akses', 'slug' => 'pt-tanpa-akses', 'phone' => '0211111111']);
+        $role = TenantRole::create([
+            'tenant_id' => $tenant->id,
+            'name' => 'Admin Finance',
+            'permissions' => ['dashboard', 'employees.view'],
+            'is_admin' => true,
+        ]);
+        $staff = User::create([
+            'tenant_id' => $tenant->id,
+            'tenant_role_id' => $role->id,
+            'role' => 'Admin Finance',
+            'is_admin' => true,
+            'name' => 'Admin Tanpa Akses',
+            'email' => 'admin-tanpa-akses@perusahaan.test',
+            'password' => Hash::make('password'),
+        ]);
+
+        $this->actingAs($staff)->get(route('employees.index'))
+            ->assertOk()
+            ->assertDontSee('Kelola peran');
+    }
+
     public function test_employee_creation_can_choose_role_and_data_scope(): void
     {
         $tenant = Tenant::create(['name' => 'PT Contoh', 'slug' => 'pt-contoh', 'phone' => '0210000000']);

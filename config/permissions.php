@@ -9,6 +9,7 @@ return [
         'employees.manage' => 'Ubah data karyawan',
         'departments' => 'Bagian dan departemen',
         'tenant_users' => 'Pengguna dan peran',
+        'tenant_roles' => 'Peran dan hak akses',
         'shifts' => 'Shift dan jam kerja',
         'branches' => 'Kantor cabang',
         'holidays' => 'Kalender libur',
@@ -37,7 +38,7 @@ return [
 
         'Admin HR' => [
             'is_admin' => true,
-            'permissions' => ['dashboard', 'attendance_self', 'attendance_validate', 'employees.view', 'employees.manage', 'departments', 'tenant_users', 'shifts', 'branches', 'holidays', 'leaves', 'leave_approve', 'overtime', 'overtime_approve', 'payroll', 'pengaturan', 'reports', 'reimbursement', 'reimbursement_approve', 'activity_reports', 'kpi_sales', 'positions', 'device_security', 'announcements_manage', 'announcements_read', 'ess_profile', 'ess_slips'],
+            'permissions' => ['dashboard', 'attendance_self', 'attendance_validate', 'employees.view', 'employees.manage', 'departments', 'tenant_users', 'tenant_roles', 'shifts', 'branches', 'holidays', 'leaves', 'leave_approve', 'overtime', 'overtime_approve', 'payroll', 'pengaturan', 'reports', 'reimbursement', 'reimbursement_approve', 'activity_reports', 'kpi_sales', 'positions', 'device_security', 'announcements_manage', 'announcements_read', 'ess_profile', 'ess_slips'],
         ],
 
         'Admin Finance' => [
@@ -83,6 +84,7 @@ return [
         'employees.destroy' => 'employees.manage',
         'departments.*' => 'departments',
         'tenant-users.*' => 'tenant_users',
+        'tenant-roles.*' => 'tenant_roles',
         'tenant.profile' => 'tenant_users',
         'shifts.*' => 'shifts',
         'branches.*' => 'branches',

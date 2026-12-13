@@ -102,7 +102,7 @@ return [
                 'showcase_title' => ['label' => 'Judul', 'type' => 'text', 'default' => 'Dari absen di ponsel sampai slip gaji, tanpa pindah aplikasi.'],
                 'showcase_body' => ['label' => 'Paragraf', 'type' => 'textarea', 'default' => 'Karyawan menekan absen dengan GPS dan foto. HR melihat kehadiran langsung di dashboard. Finance memakai rekap yang sama saat menghitung gaji.', 'rows' => 5],
                 'showcase_points' => ['label' => 'Poin (satu per baris)', 'type' => 'textarea', 'default' => "Absen masuk dan pulang dengan GPS dan foto kamera.\nAbsen mencurigakan diberi tanda untuk ditinjau HR.\nSlip gaji bisa dibuka karyawan lewat ESS.", 'rows' => 5],
-                'showcase_cta_label' => ['label' => 'Label tombol', 'type' => 'text', 'default' => 'Buka realisasi'],
+                'showcase_cta_label' => ['label' => 'Label tombol', 'type' => 'text', 'default' => 'Daftar sekarang'],
                 'showcase_cta_url' => ['label' => 'Tautan tombol', 'type' => 'url', 'default' => '', 'help' => 'Kosongkan untuk memakai URL aplikasi.'],
             ],
         ],

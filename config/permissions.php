@@ -20,6 +20,12 @@ return [
         'upload_gaji' => 'Upload informasi gaji',
         'pengaturan' => 'Pengaturan',
         'reports' => 'Laporan kehadiran',
+        'reimbursement' => 'Reimbursement',
+        'reimbursement_approve' => 'Persetujuan reimbursement',
+        'activity_reports' => 'Laporan aktivitas',
+        'kpi_sales' => 'KPI dan penjualan',
+        'positions' => 'Manajemen jabatan',
+        'device_security' => 'Keamanan perangkat',
         'announcements_manage' => 'Kelola pengumuman',
         'announcements_read' => 'Baca pengumuman',
         'ess_profile' => 'Profil saya',
@@ -31,32 +37,32 @@ return [
 
         'Admin HR' => [
             'is_admin' => true,
-            'permissions' => ['dashboard', 'attendance_self', 'attendance_validate', 'employees.view', 'employees.manage', 'departments', 'tenant_users', 'shifts', 'branches', 'holidays', 'leaves', 'leave_approve', 'overtime', 'overtime_approve', 'payroll', 'pengaturan', 'reports', 'announcements_manage', 'announcements_read', 'ess_profile', 'ess_slips'],
+            'permissions' => ['dashboard', 'attendance_self', 'attendance_validate', 'employees.view', 'employees.manage', 'departments', 'tenant_users', 'shifts', 'branches', 'holidays', 'leaves', 'leave_approve', 'overtime', 'overtime_approve', 'payroll', 'pengaturan', 'reports', 'reimbursement', 'reimbursement_approve', 'activity_reports', 'kpi_sales', 'positions', 'device_security', 'announcements_manage', 'announcements_read', 'ess_profile', 'ess_slips'],
         ],
 
         'Admin Finance' => [
             'is_admin' => true,
-            'permissions' => ['dashboard', 'employees.view', 'payroll', 'upload_gaji', 'ess_profile', 'ess_slips'],
+            'permissions' => ['dashboard', 'employees.view', 'payroll', 'upload_gaji', 'reimbursement', 'reimbursement_approve', 'kpi_sales', 'ess_profile', 'ess_slips'],
         ],
 
         'Kepala Cabang' => [
             'is_admin' => true,
-            'permissions' => ['dashboard', 'attendance_self', 'attendance_validate', 'employees.view', 'leaves', 'overtime', 'reports', 'announcements_read', 'ess_profile', 'ess_slips'],
+            'permissions' => ['dashboard', 'attendance_self', 'attendance_validate', 'employees.view', 'leaves', 'overtime', 'reports', 'reimbursement', 'reimbursement_approve', 'activity_reports', 'kpi_sales', 'device_security', 'announcements_read', 'ess_profile', 'ess_slips'],
         ],
 
         'Kepala Departemen' => [
             'is_admin' => true,
-            'permissions' => ['dashboard', 'attendance_self', 'attendance_validate', 'employees.view', 'leaves', 'overtime', 'announcements_read', 'ess_profile', 'ess_slips'],
+            'permissions' => ['dashboard', 'attendance_self', 'attendance_validate', 'employees.view', 'leaves', 'overtime', 'reimbursement', 'reimbursement_approve', 'activity_reports', 'kpi_sales', 'announcements_read', 'ess_profile', 'ess_slips'],
         ],
 
         'Supervisi' => [
             'is_admin' => true,
-            'permissions' => ['dashboard', 'attendance_self', 'attendance_validate', 'employees.view', 'leaves', 'overtime', 'announcements_read', 'ess_profile', 'ess_slips'],
+            'permissions' => ['dashboard', 'attendance_self', 'attendance_validate', 'employees.view', 'leaves', 'overtime', 'reimbursement', 'reimbursement_approve', 'activity_reports', 'kpi_sales', 'announcements_read', 'ess_profile', 'ess_slips'],
         ],
 
         'Staff' => [
             'is_admin' => false,
-            'permissions' => ['dashboard', 'attendance_self', 'leaves', 'overtime', 'announcements_read', 'ess_profile', 'ess_slips'],
+            'permissions' => ['dashboard', 'attendance_self', 'leaves', 'overtime', 'reimbursement', 'activity_reports', 'kpi_sales', 'announcements_read', 'ess_profile', 'ess_slips'],
         ],
     ],
 
@@ -88,6 +94,14 @@ return [
         'payroll.generate' => 'upload_gaji',
         'payroll.settings*' => 'pengaturan',
         'reports.*' => 'reports',
+        'reimbursements.approve' => 'reimbursement_approve',
+        'reimbursements.reject' => 'reimbursement_approve',
+        'reimbursements.export' => 'reimbursement_approve',
+        'reimbursements.*' => 'reimbursement',
+        'activity-reports.*' => 'activity_reports',
+        'kpi-sales.*' => 'kpi_sales',
+        'positions.*' => 'positions',
+        'device-security.*' => 'device_security',
         'announcements.*' => 'announcements_manage',
         'ess.announcements' => 'announcements_read',
         'ess.profile' => 'ess_profile',

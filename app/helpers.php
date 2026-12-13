@@ -1,10 +1,16 @@
 <?php
 
+use App\Models\SiteSetting;
 use Illuminate\Support\Str;
 
 if (! function_exists('landing')) {
     function landing(string $key, ?string $default = null): ?string
     {
+        $stored = SiteSetting::get($key);
+        if ($stored !== null) {
+            return $stored;
+        }
+
         foreach (config('landing.groups', []) as $group) {
             if (isset($group['fields'][$key])) {
                 return (string) ($group['fields'][$key]['default'] ?? $default ?? '');

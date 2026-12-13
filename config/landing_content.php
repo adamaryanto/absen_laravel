@@ -33,7 +33,7 @@ return [
     ],
     'stats' => [
         ['value' => '15', 'label' => 'Modul dalam satu sistem', 'sort_order' => 1, 'is_active' => true],
-        ['value' => '0', 'label' => 'Input ulang antar modul', 'sort_order' => 2, 'is_active' => true],
+        ['value' => '7', 'label' => 'Peran bawaan per tenant', 'sort_order' => 2, 'is_active' => true],
         ['value' => '1', 'label' => 'Workspace per perusahaan', 'sort_order' => 3, 'is_active' => true],
     ],
     'faqs' => [

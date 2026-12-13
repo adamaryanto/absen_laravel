@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Attendance;
 use App\Models\Employee;
+use App\Models\TrustedDevice;
 use Carbon\Carbon;
 
 /**
@@ -83,9 +84,18 @@ class GeofenceService
         $user = $employee->user;
 
         if ($device && $user) {
+            $trusted = TrustedDevice::firstOrCreate(
+                ['user_id' => $user->id, 'device_id' => $device],
+                ['tenant_id' => $user->tenant_id, 'status' => 'menunggu', 'first_seen_at' => now()],
+            );
+
             if (! $user->device_id) {
                 $user->update(['device_id' => $device]);
+                $trusted->update(['status' => 'disetujui', 'verified_at' => now()]);
             } elseif ($user->device_id !== $device) {
+                if ($trusted->status !== 'ditolak') {
+                    $trusted->update(['status' => 'menunggu', 'verified_at' => null]);
+                }
                 $reasons[] = 'Absen dari perangkat yang belum terdaftar';
             }
         }

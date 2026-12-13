@@ -12,7 +12,7 @@ class Employee extends Model
     use BelongsToTenant;
 
     protected $fillable = [
-        'tenant_id', 'user_id', 'branch_id', 'department_id', 'shift_id', 'supervisor_id', 'employee_no', 'name',
+        'tenant_id', 'user_id', 'branch_id', 'department_id', 'position_id', 'shift_id', 'supervisor_id', 'employee_no', 'name',
         'email', 'phone', 'position', 'status', 'join_date', 'basic_salary',
         'allowance_transport', 'allowance_meal', 'annual_leave_balance', 'pin',
     ];
@@ -32,6 +32,11 @@ class Employee extends Model
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);
+    }
+
+    public function positionRecord(): BelongsTo
+    {
+        return $this->belongsTo(Position::class, 'position_id');
     }
 
     public function shift(): BelongsTo

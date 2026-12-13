@@ -99,22 +99,12 @@
                 <p class="nav-section-label">{{ $group['label'] }}</p>
                 @foreach ($items as $item)
                     @php
-                        $url = ! empty($item['route'])
-                            ? route($item['route'])
-                            : route('modules.show', $item['module']);
-                        $active = false;
-                        if (! empty($item['match'])) {
-                            $active = request()->routeIs(...explode('|', $item['match']));
-                        } elseif (! empty($item['module'])) {
-                            $active = request()->routeIs('modules.show') && request()->route('module') === $item['module'];
-                        }
+                        $url = route($item['route']);
+                        $active = ! empty($item['match']) && request()->routeIs(...explode('|', $item['match']));
                     @endphp
                     <a href="{{ $url }}" class="nav-link" @if ($active) aria-current="page" @endif>
                         <x-icon :name="$item['icon']" :size="18" />
                         <span>{{ $item['label'] }}</span>
-                        @if (! empty($item['module']))
-                            <span class="nav-tag">Segera</span>
-                        @endif
                     </a>
                 @endforeach
             @endif

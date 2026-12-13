@@ -10,7 +10,7 @@
             <div class="footer-brand">
                 <a class="brand" href="{{ route('home') }}">
                     <span class="brand-mark">
-                        <img src="{{ asset('images/brand-mark.png') }}" alt="">
+                        <img src="{{ landing_media(landing('brand_mark_path')) }}" alt="">
                     </span>
                     <span class="brand-name">{{ landing('brand_name') }}</span>
                 </a>

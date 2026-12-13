@@ -45,9 +45,52 @@
         </x-ui.card>
 
         <x-ui.card title="Akun login">
-            <p class="text-muted text-[13px]">Isi kata sandi jika karyawan memiliki email. Kosongkan saat menambah untuk membuat kata sandi otomatis, atau saat mengedit jika tidak ingin mengganti.</p>
+            @php($scope = old('scope_type', $employee->user?->scope_type ?? 'all'))
+            <p class="text-muted text-[13px]">Isi email untuk membuat atau mengubah akun login. Kata sandi boleh dikosongkan saat menambah, atau saat mengedit jika tidak ingin mengganti.</p>
             <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                <x-ui.field label="Kata sandi" name="password">
+                <x-ui.field label="Peran" name="role_id" hint="Kosongkan untuk memakai peran Staff.">
+                    <select id="role_id" name="role_id" class="select">
+                        <option value="">Staff (default)</option>
+                        @foreach ($roles as $role)
+                            <option value="{{ $role->id }}" @selected(old('role_id', $employee->user?->tenant_role_id) == $role->id)>{{ $role->name }}</option>
+                        @endforeach
+                    </select>
+                </x-ui.field>
+                <x-ui.field label="Batasan data" name="scope_type" hint="Menentukan data mana saja yang bisa dilihat akun ini.">
+                    <select id="scope_type" name="scope_type" class="select">
+                        @foreach ($scopeTypes as $value => $label)
+                            <option value="{{ $value }}" @selected($scope === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </x-ui.field>
+                <div data-scope-group="branch" style="display: {{ $scope === 'branch' ? 'block' : 'none' }};">
+                    <x-ui.field label="Cabang" name="scope_id">
+                        <select id="scope_branch" name="scope_id" class="select" @disabled($scope !== 'branch')>
+                            @foreach ($branches as $branch)
+                                <option value="{{ $branch->id }}" @selected(old('scope_id', $employee->user?->scope_id) == $branch->id)>{{ $branch->name }}</option>
+                            @endforeach
+                        </select>
+                    </x-ui.field>
+                </div>
+                <div data-scope-group="department" style="display: {{ $scope === 'department' ? 'block' : 'none' }};">
+                    <x-ui.field label="Bagian" name="scope_id">
+                        <select id="scope_department" name="scope_id" class="select" @disabled($scope !== 'department')>
+                            @foreach ($departments as $department)
+                                <option value="{{ $department->id }}" @selected(old('scope_id', $employee->user?->scope_id) == $department->id)>{{ $department->name }}</option>
+                            @endforeach
+                        </select>
+                    </x-ui.field>
+                </div>
+                <div data-scope-group="supervisor" style="display: {{ $scope === 'supervisor' ? 'block' : 'none' }};">
+                    <x-ui.field label="Atasan" name="scope_id">
+                        <select id="scope_supervisor" name="scope_id" class="select" @disabled($scope !== 'supervisor')>
+                            @foreach ($supervisors as $supervisor)
+                                <option value="{{ $supervisor->id }}" @selected(old('scope_id', $employee->user?->scope_id) == $supervisor->id)>{{ $supervisor->name }}</option>
+                            @endforeach
+                        </select>
+                    </x-ui.field>
+                </div>
+                <x-ui.field label="Kata sandi" name="password" hint="Kosongkan untuk kata sandi otomatis.">
                     <input id="password" name="password" type="password" autocomplete="new-password" class="input" placeholder="Minimal 8 karakter">
                 </x-ui.field>
                 <x-ui.field label="Ulangi kata sandi" name="password_confirmation">
@@ -58,8 +101,16 @@
 
         <x-ui.card title="Penempatan">
             <div class="grid gap-4 md:grid-cols-2">
-                <x-ui.field label="Jabatan" name="position">
+                <x-ui.field label="Nama jabatan" name="position" hint="Teks bebas yang tampil di data karyawan.">
                     <input id="position" name="position" value="{{ old('position', $employee->position) }}" class="input" placeholder="Staff Produksi">
+                </x-ui.field>
+                <x-ui.field label="Jabatan dalam struktur" name="position_id" hint="Opsional. Pilih dari daftar jabatan yang sudah dibuat.">
+                    <select id="position_id" name="position_id" class="select">
+                        <option value="">Belum dipetakan</option>
+                        @foreach ($positions as $position)
+                            <option value="{{ $position->id }}" @selected(old('position_id', $employee->position_id) == $position->id)>{{ $position->name }}</option>
+                        @endforeach
+                    </select>
                 </x-ui.field>
                 <x-ui.field label="Status kepegawaian" name="status">
                     <select id="status" name="status" class="select">
@@ -126,3 +177,25 @@
         </div>
     </form>
 </x-layouts.app>
+
+<script>
+    (function () {
+        const select = document.getElementById('scope_type');
+        if (! select) {
+            return;
+        }
+
+        const groups = document.querySelectorAll('[data-scope-group]');
+
+        function sync() {
+            groups.forEach(function (group) {
+                const active = group.dataset.scopeGroup === select.value;
+                group.style.display = active ? 'block' : 'none';
+                group.querySelector('select').disabled = ! active;
+            });
+        }
+
+        select.addEventListener('change', sync);
+        sync();
+    })();
+</script>

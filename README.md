@@ -11,7 +11,7 @@ Setiap registrasi membuat workspace (tenant) terpisah. Data karyawan, absensi, c
 - HRIS, cuti dan izin, shift, lembur, kalender libur, dan pengumuman
 - Manajemen cabang, bagian, jabatan, dan pengguna per tenant
 - Employee Self Service: profil, slip gaji, riwayat absensi, pengumuman
-- Laporan kehadiran dan modul yang direncanakan untuk aktivitas, reimbursement, KPI, dan sales
+- Laporan kehadiran, reimbursement, laporan aktivitas, KPI dan penjualan, jabatan, serta keamanan perangkat
 
 ## Menjalankan
 

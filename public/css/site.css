@@ -1390,6 +1390,15 @@ button {
   transition: transform 0.35s var(--ease), box-shadow 0.35s;
 }
 
+.benefit-card--lead {
+  background: rgba(67, 83, 199, 0.05);
+  border-color: rgba(67, 83, 199, 0.22);
+}
+
+.benefit-card--lead h3 {
+  color: var(--c-primary);
+}
+
 .benefit-card::after {
   content: "";
   position: absolute;

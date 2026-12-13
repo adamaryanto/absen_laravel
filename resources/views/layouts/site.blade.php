@@ -7,7 +7,7 @@
     <meta name="description" content="{{ landing('site_description') }}">
     <meta name="theme-color" content="{{ landing('color_primary') }}">
     <link rel="canonical" href="{{ url('/') }}">
-    <link rel="icon" href="{{ asset('images/favicon.png') }}">
+    <link rel="icon" href="{{ landing_media(landing('favicon_path')) }}">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">

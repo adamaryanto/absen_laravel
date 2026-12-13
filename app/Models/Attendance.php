@@ -15,6 +15,7 @@ class Attendance extends Model
         'check_in_lat', 'check_in_lng', 'check_out_lat', 'check_out_lng',
         'check_in_photo_path', 'check_out_photo_path', 'within_geofence',
         'gps_accuracy_m', 'gps_speed_mps', 'gps_recorded_at', 'device_id', 'suspicious', 'suspicious_reason',
+        'suspicious_reviewed_at', 'suspicious_review_note',
         'late_minutes', 'overtime_minutes', 'status', 'source', 'auto_checkout', 'notes',
     ];
 
@@ -24,6 +25,7 @@ class Attendance extends Model
         'auto_checkout' => 'boolean',
         'gps_recorded_at' => 'datetime',
         'suspicious' => 'boolean',
+        'suspicious_reviewed_at' => 'datetime',
     ];
 
     public function employee(): BelongsTo

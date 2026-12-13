@@ -60,7 +60,7 @@
         <section class="section section--intro" id="latar">
             <div class="container intro-grid">
                 <div class="ledger-wrap reveal">
-                    <div class="ledger" role="img" aria-label="Pratinjau rekap periode November 2026 dengan total lembur 214,5 jam dan status terkunci">
+                    <div class="ledger" role="img" aria-label="Pratinjau rekap kehadiran dan lembur satu periode, data contoh">
                         <div class="ledger-head">
                             <div>
                                 <div class="ledger-kicker">Payroll · Rekap</div>
@@ -112,7 +112,7 @@
                                 <strong>214,5 jam</strong>
                             </div>
                             <span class="ledger-check">
-                                <x-icon name="check" /> Cocok dengan mesin
+                                <x-icon name="check" /> Sesuai rekap absen
                             </span>
                         </div>
                     </div>
@@ -150,7 +150,7 @@
 
                 <div class="benefit-grid">
                     @foreach ($highlights as $highlight)
-                        <article class="benefit-card reveal">
+                        <article class="benefit-card reveal @if ($loop->first) benefit-card--lead @endif">
                             <div class="benefit-icon">
                                 <x-icon :name="$highlight->icon" />
                             </div>
@@ -293,7 +293,9 @@
                     <div class="price-card reveal">
                         <h3 class="price-name">{{ landing('free_name') }}</h3>
                         <p class="price-desc">{{ landing('free_desc') }}</p>
-                        <p class="price-amount">{{ landing('free_price') }}</p>
+                        @if (landing('free_price'))
+                            <p class="price-amount">{{ landing('free_price') }}</p>
+                        @endif
                         <ul class="price-list">
                             @foreach ($freeFeatures as $feature)
                                 <li><x-icon name="check" /> {{ $feature }}</li>
@@ -313,10 +315,12 @@
                         @endif
                         <h3 class="price-name">{{ landing('pro_name') }}</h3>
                         <p class="price-desc">{{ landing('pro_desc') }}</p>
-                        <p class="price-amount">
-                            {{ landing('pro_price') }}
-                            <span class="price-period">{{ landing('pro_period') }}</span>
-                        </p>
+                        @if (landing('pro_price'))
+                            <p class="price-amount">
+                                {{ landing('pro_price') }}
+                                <span class="price-period">{{ landing('pro_period') }}</span>
+                            </p>
+                        @endif
                         <ul class="price-list">
                             @foreach ($proFeatures as $feature)
                                 <li><x-icon name="check" /> {{ $feature }}</li>
@@ -328,7 +332,9 @@
                     <div class="price-card reveal">
                         <h3 class="price-name">{{ landing('enterprise_name') }}</h3>
                         <p class="price-desc">{{ landing('enterprise_desc') }}</p>
-                        <p class="price-amount">{{ landing('enterprise_price') }}</p>
+                        @if (landing('enterprise_price'))
+                            <p class="price-amount">{{ landing('enterprise_price') }}</p>
+                        @endif
                         <ul class="price-list">
                             @foreach ($enterpriseFeatures as $index => $feature)
                                 <li class="@if ($index === 0) is-intro @endif">

@@ -4,11 +4,19 @@ namespace Tests\Feature;
 
 use App\Models\Department;
 use App\Models\Employee;
+use App\Models\Tenant;
+use App\Models\TenantRole;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
 class EmployeeFormTest extends FeatureTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Tenant::set(null);
+    }
+
     public function test_employee_can_be_created_with_empty_optional_fields(): void
     {
         $admin = $this->makeAdmin();
@@ -76,5 +84,80 @@ class EmployeeFormTest extends FeatureTestCase
         $this->actingAs($admin)->put('/karyawan/'.$employee->id, $payload)->assertRedirect(route('employees.index'));
 
         $this->assertTrue(Hash::check('gantipassword123', $user->fresh()->password));
+    }
+
+    public function test_employee_creation_can_choose_role_and_data_scope(): void
+    {
+        $tenant = Tenant::create(['name' => 'PT Contoh', 'slug' => 'pt-contoh', 'phone' => '0210000000']);
+        $admin = $this->makeAdmin();
+        $admin->update(['tenant_id' => $tenant->id]);
+        Tenant::set($tenant->id);
+
+        $role = TenantRole::create([
+            'tenant_id' => $tenant->id,
+            'name' => 'Supervisi',
+            'permissions' => ['dashboard'],
+            'is_admin' => true,
+        ]);
+
+        $branch = $this->makeBranch();
+        $department = Department::create(['branch_id' => $branch->id, 'name' => 'Produksi']);
+
+        $this->actingAs($admin)->get(route('employees.create'))
+            ->assertOk()
+            ->assertSee('Batasan data')
+            ->assertSee($role->name);
+
+        $this->actingAs($admin)->post('/karyawan', [
+            'name' => 'Karyawan Terikat',
+            'email' => 'scope@perusahaan.test',
+            'branch_id' => $branch->id,
+            'department_id' => $department->id,
+            'status' => 'aktif',
+            'basic_salary' => '1000000',
+            'role_id' => $role->id,
+            'scope_type' => 'branch',
+            'scope_id' => $branch->id,
+        ])->assertRedirect(route('employees.index'));
+
+        $user = User::where('email', 'scope@perusahaan.test')->firstOrFail();
+
+        $this->assertSame($role->id, $user->tenant_role_id);
+        $this->assertSame('Supervisi', $user->role);
+        $this->assertTrue($user->is_admin);
+        $this->assertSame('branch', $user->scope_type);
+        $this->assertSame($branch->id, $user->scope_id);
+
+        $employee = $user->employee;
+        $otherRole = TenantRole::create([
+            'tenant_id' => $tenant->id,
+            'name' => 'Admin HR',
+            'permissions' => ['dashboard'],
+            'is_admin' => true,
+        ]);
+        $otherDepartment = Department::create(['branch_id' => $branch->id, 'name' => 'Keuangan']);
+
+        $this->actingAs($admin)->get(route('employees.edit', $employee))
+            ->assertOk()
+            ->assertSee('Batasan data');
+
+        $this->actingAs($admin)->put(route('employees.update', $employee), [
+            'name' => 'Karyawan Terikat',
+            'email' => 'scope@perusahaan.test',
+            'branch_id' => $branch->id,
+            'department_id' => $otherDepartment->id,
+            'status' => 'aktif',
+            'basic_salary' => '1000000',
+            'role_id' => $otherRole->id,
+            'scope_type' => 'department',
+            'scope_id' => $otherDepartment->id,
+        ])->assertRedirect(route('employees.index'));
+
+        $user->refresh();
+
+        $this->assertSame($otherRole->id, $user->tenant_role_id);
+        $this->assertSame('Admin HR', $user->role);
+        $this->assertSame('department', $user->scope_type);
+        $this->assertSame($otherDepartment->id, $user->scope_id);
     }
 }
